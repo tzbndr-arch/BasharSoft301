@@ -1,0 +1,15 @@
+boolean isDemo = true; // ← اجعله false في النسخة النهائية
+
+@Override
+protected void onStart() {
+    super.onStart();
+    if (!isDemo) {
+        boolean activated = getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("activated", false);
+        if (!activated) {
+            Intent intent = new Intent(this, ActivationActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        }
+    }
+}
